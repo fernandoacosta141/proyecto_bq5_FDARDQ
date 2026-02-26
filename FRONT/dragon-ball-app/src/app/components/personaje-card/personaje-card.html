@@ -1,0 +1,23 @@
+<div class="card">
+  <div class="card-image">
+    <img [src]="imageUrl" [alt]="personaje.nombre" />
+    <div class="categoria-badge">{{ personaje.categoria }}</div>
+  </div>
+  
+  <div class="card-content">
+    <h3 class="card-title">{{ personaje.nombre }}</h3>
+    
+    <div class="card-info">
+      <span class="info-item">
+        ⚡ {{ personaje.nivel_poder | number }}
+      </span>
+      <span class="info-item afiliacion">
+        {{ personaje.afiliacion }}
+      </span>
+    </div>
+    
+    <button class="btn-ver-mas" (click)="onVerMas()">
+      Ver más
+    </button>
+  </div>
+</div>

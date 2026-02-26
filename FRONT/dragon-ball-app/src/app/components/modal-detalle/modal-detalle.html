@@ -1,0 +1,54 @@
+<div class="modal-overlay" (click)="onClickFondo($event)">
+  <div class="modal-content">
+    <button class="modal-close" (click)="onCerrar()">✕</button>
+    
+    <div class="modal-image">
+      <img [src]="imageUrl" [alt]="item.nombre" />
+    </div>
+    
+    <div class="modal-body">
+      <h2 class="modal-title">{{ item.nombre }}</h2>
+      
+      <!-- Detalles para PERSONAJE -->
+      <div *ngIf="tipo === 'personaje'" class="detalles">
+        <div class="detalle-item">
+          <span class="detalle-label">Categoría:</span>
+          <span class="detalle-valor">{{ item.categoria }}</span>
+        </div>
+        
+        <div class="detalle-item">
+          <span class="detalle-label">Nivel de Poder:</span>
+          <span class="detalle-valor poder">{{ item.nivel_poder | number }}</span>
+        </div>
+        
+        <div class="detalle-item">
+          <span class="detalle-label">Afiliación:</span>
+          <span class="detalle-valor">{{ item.afiliacion }}</span>
+        </div>
+        
+        <div class="descripcion">
+          <h3>Descripción</h3>
+          <p>{{ item.descripcion }}</p>
+        </div>
+      </div>
+      
+      <!-- Detalles para LUGAR -->
+      <div *ngIf="tipo === 'lugar'" class="detalles">
+        <div class="detalle-item">
+          <span class="detalle-label">Categoría:</span>
+          <span class="detalle-valor">{{ item.categoria }}</span>
+        </div>
+        
+        <div class="detalle-item">
+          <span class="detalle-label">Ubicación:</span>
+          <span class="detalle-valor">{{ item.ubicacion }}</span>
+        </div>
+        
+        <div class="descripcion">
+          <h3>Descripción</h3>
+          <p>{{ item.descripcion }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

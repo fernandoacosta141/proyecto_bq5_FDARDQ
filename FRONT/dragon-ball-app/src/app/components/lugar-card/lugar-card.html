@@ -1,0 +1,21 @@
+
+<div class="card">
+  <div class="card-image">
+    <img [src]="imageUrl" [alt]="lugar.nombre" />
+    <div class="categoria-badge">{{ lugar.categoria }}</div>
+  </div>
+  
+  <div class="card-content">
+    <h3 class="card-title">{{ lugar.nombre }}</h3>
+    
+    <div class="card-info">
+      <span class="info-item ubicacion">
+        📍 {{ lugar.ubicacion }}
+      </span>
+    </div>
+    
+    <button class="btn-ver-mas" (click)="onVerMas()">
+      Ver más
+    </button>
+  </div>
+</div>

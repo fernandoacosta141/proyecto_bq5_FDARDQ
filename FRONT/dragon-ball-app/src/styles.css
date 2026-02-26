@@ -1,0 +1,97 @@
+/* ========== RESET Y BASE ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f5f7fa;
+  color: #333;
+  line-height: 1.6;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ========== MODO OSCURO ========== */
+body.dark-mode {
+  background: #1a1a2e;
+  color: #eee;
+}
+
+body.dark-mode .card,
+body.dark-mode .modal-content,
+body.dark-mode .feature-card {
+  background: #16213e;
+  color: #eee;
+}
+
+body.dark-mode .card-title,
+body.dark-mode .modal-title,
+body.dark-mode .feature-card h3,
+body.dark-mode .page-header h1 {
+  color: #fff;
+}
+
+body.dark-mode .search-input,
+body.dark-mode .category-select {
+  background: #0f3460;
+  color: #fff;
+  border-color: #16213e;
+}
+
+body.dark-mode .search-input::placeholder {
+  color: #aaa;
+}
+
+body.dark-mode .detalle-item {
+  background: #0f3460;
+}
+
+body.dark-mode .descripcion {
+  background: #0f3460;
+}
+
+body.dark-mode .page-header p,
+body.dark-mode .feature-card p {
+  color: #ccc;
+}
+
+/* ========== SCROLLBAR PERSONALIZADA ========== */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+body.dark-mode ::-webkit-scrollbar-track {
+  background: #1a1a2e;
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb {
+  background: #667eea;
+}
+
+/* ========== TRANSICIONES SUAVES ========== */
+a, button, input, select {
+  transition: all 0.3s ease;
+}
+
+/* ========== MEJORAS DE ACCESIBILIDAD ========== */
+button:focus,
+input:focus,
+select:focus {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}

@@ -1,0 +1,58 @@
+<main class="personajes-page">
+  <section class="page-header">
+    <h1>🥋 Personajes de Dragon Ball</h1>
+    <p>Descubre los guerreros más poderosos del universo</p>
+  </section>
+
+  <section class="filters">
+    <div class="search-box">
+      <input 
+        type="text" 
+        [(ngModel)]="busqueda" 
+        (keyup.enter)="buscarPersonajes()"
+        placeholder="Buscar personaje..." 
+        class="search-input"
+      />
+      <button (click)="buscarPersonajes()" class="search-btn">
+        🔍 Buscar
+      </button>
+    </div>
+
+    <div class="category-filter">
+      <select [(ngModel)]="categoriaSeleccionada" (change)="filtrarPorCategoria()" class="category-select">
+        <option value="">Todas las categorías</option>
+        <option *ngFor="let cat of categorias" [value]="cat">{{ cat }}</option>
+      </select>
+    </div>
+  </section>
+
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Cargando personajes...</p>
+  </div>
+
+  <div *ngIf="error && !loading" class="error-message">
+    {{ error }}
+  </div>
+
+  <section *ngIf="!loading && !error" class="personajes-grid">
+    <app-personaje-card 
+      *ngFor="let personaje of personajes"
+      [personaje]="personaje"
+      [imageUrl]="getImageUrl(personaje.imagen)"
+      (verMas)="abrirModal($event)"
+    ></app-personaje-card>
+  </section>
+
+  <div *ngIf="!loading && personajes.length === 0 && !error" class="no-results">
+    <p>No se encontraron personajes</p>
+  </div>
+
+  <app-modal-detalle
+    *ngIf="modalAbierto && personajeSeleccionado"
+    [tipo]="'personaje'"
+    [item]="personajeSeleccionado"
+    [imageUrl]="getImageUrl(personajeSeleccionado.imagen)"
+    (cerrar)="cerrarModal()"
+  ></app-modal-detalle>
+</main>

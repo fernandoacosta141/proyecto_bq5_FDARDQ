@@ -1,0 +1,35 @@
+<header class="header">
+  <div class="header-container">
+    <div class="logo">
+      <h1>🐉 Dragon Ball</h1>
+    </div>
+
+    <!-- Botón hamburguesa -->
+    <button class="hamburger" (click)="toggleMenu()" [class.active]="menuAbierto">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- Menú de navegación -->
+    <nav class="nav" [class.open]="menuAbierto">
+      <a routerLink="/" (click)="cerrarMenu()" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        Inicio
+      </a>
+      <a routerLink="/personajes" (click)="cerrarMenu()" routerLinkActive="active">
+        Personajes
+      </a>
+      <a routerLink="/lugares" (click)="cerrarMenu()" routerLinkActive="active">
+        Lugares
+      </a>
+      
+      <!-- Botón modo oscuro -->
+      <button class="modo-oscuro-btn" (click)="toggleModoOscuro()">
+        {{ modoOscuro ? '☀️' : '🌙' }}
+      </button>
+    </nav>
+  </div>
+
+  <!-- Overlay para cerrar menú al hacer clic fuera -->
+  <div class="overlay" *ngIf="menuAbierto" (click)="cerrarMenu()"></div>
+</header>
